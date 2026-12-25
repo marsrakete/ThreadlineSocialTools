@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Threadline Social Tools",
-  "version": "0.11.9",
+  "version": "0.12.1",
   "description": "Track post edits and PDS health. Save private notes, relationships, and Bubbles for Bluesky, Mu, Cope, Blacksky, and Eurosky.",
   "permissions": [
     "storage"
@@ -52,7 +52,8 @@
         "connection.js",
         "account-client.js",
         "account-ui.js",
-        "vendor/mermaid/mermaid.tiny.js",
+        "post-versions.js",
+        "version-view.js",
         "content.js"
       ],
       "css": [
@@ -63,7 +64,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["account-templates.html"],
+      "resources": ["account-templates.html", "thread-templates.html"],
       "matches": [
         "https://bsky.app/*",
         "https://mu.social/*",

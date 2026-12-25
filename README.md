@@ -18,8 +18,9 @@ Nach einem Update der Erweiterung muss sie auf der Erweiterungsseite neu geladen
 
 ## Was die Erweiterung macht
 
-- Sie erkennt Bearbeitungen anhand von `originalText` und `updatedAt` oder wenn eine sichtbare direkte Antwort dieselbe Post-URI mit einer anderen CID referenziert. Sind die Bearbeitungsfelder vorhanden, lassen sich die ursprüngliche und die aktuelle Textfassung vergleichen.
-- „Thread-Daten“ zeigt pro Post die aktuelle Record-CID und die Parent- und Root-Referenzen der öffentlich sichtbaren direkten Antworten. Ein Mermaid-Diagramm ordnet die Antworten den referenzierten Fassungen zu. Der Button ist standardmäßig sichtbar und lässt sich in den Erweiterungseinstellungen ausblenden.
+- Bei bearbeiteten Bluesky-Posts öffnet „Fassungsvergleich“ den farbigen Textvergleich. Die Erweiterung erkennt `editedAt` auch ohne Antworten und lädt die öffentliche Historie über `app.bsky.feed.getPostVersions` erst beim Öffnen des Vergleichs oder der Thread-Daten. Sie zeigt für jede Fassung Likes, Reposts, Antworten und Zitate. Ein Strich kennzeichnet fehlende Angaben.
+- Solange ein frischer Post ohne bestätigte Bearbeitung auf der Seite bleibt, prüft die Erweiterung ihn etwa einmal pro Minute bis zum Ende des fünfminütigen Bearbeitungsfensters. Sie unterstützt weiterhin `originalText` und `updatedAt` sowie Hinweise aus abweichenden Antwort-CIDs. Bei fehlender Historie kann der frühere Text unbekannt bleiben.
+- „Thread-Daten“ zeigt die Fassungen chronologisch als Karten mit Text, Zeitpunkt und verfügbaren Reaktionszahlen. Öffentliche direkte Antworten stehen unter der Fassung, auf die sie sich beziehen. Bei mehr als sechs Antworten pro Fassung kannst du blättern. Fehlt der frühere Text, bleibt die Zuordnung über die CID sichtbar. „Technische Details“ enthält die aktuelle Record-CID und die Tabelle der Parent- und Root-Referenzen. Der Button lässt sich in den Erweiterungseinstellungen ausblenden.
 - Unten rechts befindet sich die auf- und zuklappbare Anzeige „Threadline · Verbindung“. Sie zeigt den Netzwerkstatus des Browsers, das gewählte Konto, Handle und DID sowie den gespeicherten PDS und Anmeldedienst.
 - Die Anzeige informiert über den letzten Abruf der öffentlichen Bluesky-API und über den allgemeinen Status von [status.bsky.app](https://status.bsky.app/).
 - Sie prüft den gespeicherten PDS direkt über den festen Endpunkt `/xrpc/_health`. Angezeigt werden Erreichbarkeit, Antwortzeit, Serverversion und gegebenenfalls ein HTTP-, Netzwerk- oder Timeout-Fehler.
@@ -66,6 +67,8 @@ Die Erweiterung zeigt, überträgt und speichert keine Zugangstokens. Sie schrei
 PDS unter `*.host.bsky.network`, `*.mu.social`, `*.blacksky.app` und `*.eurosky.social` können direkt geprüft werden. Für einen anderen öffentlichen HTTPS-PDS öffnet „PDS-Prüfung freigeben“ eine Browserseite, auf der genau dieser Server freigegeben werden kann. Diese Freigabe kann jederzeit in den Erweiterungseinstellungen entfernt werden.
 
 ## Build und Download
+
+Der zusätzliche Browsertest läuft mit `node scripts/check-versions-browser.cjs` bei verfügbarem Playwright mit Chromium. Optional legt `CHROMIUM_PATH` den Browserpfad fest. Der Test verwendet lokale Beispieldaten.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/build-extension.ps1

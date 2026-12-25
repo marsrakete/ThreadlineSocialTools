@@ -1,0 +1,58 @@
+<template id="thread-dialog">
+  <dialog class="bsky-edit-detector-thread-dialog" aria-label="Thread-Daten">
+    <form method="dialog" class="tl-thread-head">
+      <h2>Thread-Daten</h2>
+      <button autofocus>Schließen</button>
+    </form>
+    <p role="status">Thread-Daten werden geladen …</p>
+    <div class="bsky-edit-detector-thread-content" hidden>
+      <ol class="tl-history" aria-label="Verlauf der Post-Fassungen"></ol>
+      <p class="tl-empty" hidden>Keine direkten Antworten öffentlich verfügbar.</p>
+      <details class="tl-technical">
+        <summary>Technische Details</summary>
+        <p>Aktuelle Record-CID <code data-current></code></p>
+        <p data-mismatch hidden>Thread-Ansicht und Record liefern unterschiedliche CIDs.</p>
+        <div class="bsky-edit-detector-thread-table-wrap" tabindex="0" role="region" aria-label="CID-Referenzen">
+          <table class="bsky-edit-detector-thread-table">
+            <caption>Post und direkte Antworten aus der öffentlichen Thread-Ansicht</caption>
+            <thead><tr>
+              <th scope="col">Post</th>
+              <th scope="col" class="bsky-edit-detector-thread-text-heading">Text</th>
+              <th scope="col">CID in der Thread-Ansicht</th>
+              <th scope="col">Parent-Referenz</th>
+              <th scope="col">Root-Referenz</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </dialog>
+</template>
+<template id="thread-row">
+  <tr><th scope="row"><span></span><code></code></th><td class="bsky-edit-detector-thread-text"></td><td></td><td></td><td></td></tr>
+</template>
+<template id="thread-version">
+  <li class="tl-version">
+    <article class="tl-card">
+      <header><h3></h3><time></time></header>
+      <p class="tl-copy" dir="auto"></p>
+      <footer></footer>
+      <details hidden><summary>Fassungs-CID</summary><code></code></details>
+    </article>
+    <section class="tl-replies" hidden>
+      <nav class="threadline-version-pages" aria-label="Direkte Antworten">
+        <button type="button" hidden>Zurück</button>
+        <span aria-live="polite"></span>
+        <button type="button" hidden>Weiter</button>
+      </nav>
+      <ol></ol>
+    </section>
+  </li>
+</template>
+<template id="thread-reply">
+  <li class="tl-card tl-reply">
+    <header><strong></strong><time></time></header>
+    <p class="tl-copy" dir="auto"></p>
+  </li>
+</template>

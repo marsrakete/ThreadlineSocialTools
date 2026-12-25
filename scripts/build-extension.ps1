@@ -38,6 +38,8 @@ function Invoke-ExtensionChecks {
     (Join-Path $extensionPath "background.js"),
     (Join-Path $extensionPath "server-status.js"),
     (Join-Path $extensionPath "connection.js"),
+    (Join-Path $extensionPath "post-versions.js"),
+    (Join-Path $extensionPath "version-view.js"),
     (Join-Path $extensionPath "content.js"),
     (Join-Path $extensionPath "permission.js"),
     (Join-Path $extensionPath "settings.js"),
@@ -54,7 +56,7 @@ function Invoke-ExtensionChecks {
       throw "Syntaxprüfung fehlgeschlagen: $scriptPath"
     }
   }
-  foreach ($checkPath in @("scripts\check-server-status.cjs", "scripts\check-pds-health.cjs", "scripts\check-content-runtime.cjs", "scripts\check-reply-cid.cjs", "scripts\check-bubbles.cjs", "scripts\check-agent-rules.cjs")) {
+  foreach ($checkPath in @("scripts\check-server-status.cjs", "scripts\check-pds-health.cjs", "scripts\check-content-runtime.cjs", "scripts\check-versions.cjs", "scripts\check-reply-cid.cjs", "scripts\check-bubbles.cjs", "scripts\check-agent-rules.cjs")) {
     & node (Join-Path $ProjectPath $checkPath)
     if ($LASTEXITCODE -ne 0) {
       throw "Prüfung fehlgeschlagen: $checkPath"
